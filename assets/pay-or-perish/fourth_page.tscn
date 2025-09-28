@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3 uid="uid://cqqo5iu66i651"]
+
+[ext_resource type="Texture2D" uid="uid://dpqed2j0y68hw" path="res://ccd591c0642f5ccdd3b3a3c5486d66c0.jpg" id="1_2fnru"]
+[ext_resource type="Script" uid="uid://da5iqvbhl7nrk" path="res://button8.gd" id="2_du71n"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_du71n"]
+texture = ExtResource("1_2fnru")
+
+[node name="Fourth page" type="Node2D"]
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 1151.0
+offset_bottom = 646.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_du71n")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_left = 348.0
+offset_top = 119.0
+offset_right = 1204.0
+offset_bottom = 397.0
+theme_override_font_sizes/normal_font_size = 64
+text = "My, my, my!
+Let's go back!"
+
+[node name="Button" type="Button" parent="."]
+offset_left = 287.0
+offset_top = 379.0
+offset_right = 856.0
+offset_bottom = 466.0
+theme_override_colors/font_color = Color(0.3864833, 0.9864015, 0.9158377, 1)
+theme_override_colors/font_focus_color = Color(0.9490196, 0.44313726, 0.9490196, 1)
+theme_override_colors/font_pressed_color = Color(0.28627452, 1, 0.3764706, 1)
+theme_override_colors/font_hover_color = Color(0.41960785, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(2.4787337e-06, 0.59222347, 0.30230498, 1)
+theme_override_font_sizes/font_size = 32
+text = "Yes, No choice."
+script = ExtResource("2_du71n")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

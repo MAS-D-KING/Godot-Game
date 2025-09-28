@@ -1,0 +1,55 @@
+[gd_scene load_steps=5 format=3 uid="uid://sdrtxd77imj4"]
+
+[ext_resource type="Texture2D" uid="uid://yy4xyuu5hktg" path="res://8f890c0a94a9e0b2cb93196e7334a5da.jpg" id="1_x37wg"]
+[ext_resource type="Script" uid="uid://dp3c7yd7dgf0j" path="res://button quit.gd" id="2_6wa0o"]
+[ext_resource type="Script" uid="uid://b5kf487qptlo5" path="res://button.gd" id="2_sk6dm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sk6dm"]
+texture = ExtResource("1_x37wg")
+
+[node name="Second Page" type="Node2D"]
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 1150.0
+offset_bottom = 649.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_sk6dm")
+
+[node name="Button" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 614.0
+offset_top = 410.0
+offset_right = 869.0
+offset_bottom = 538.0
+theme_override_colors/font_color = Color(0.99464303, 0.84074306, 0.7342047, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.41960785, 1, 1)
+theme_override_colors/font_hover_color = Color(0.83091843, 0.98669046, 0.9756132, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 0.8235294, 1)
+theme_override_font_sizes/font_size = 32
+text = "No, I'm quitting."
+script = ExtResource("2_6wa0o")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_left = 327.0
+offset_top = 263.0
+offset_right = 945.0
+offset_bottom = 394.0
+theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/bold_font_size = 32
+text = "Let's Continue!!"
+
+[node name="Button" type="Button" parent="."]
+offset_left = 309.0
+offset_top = 410.0
+offset_right = 538.0
+offset_bottom = 538.0
+theme_override_colors/font_color = Color(0.99464303, 0.84074306, 0.7342047, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.41960785, 1, 1)
+theme_override_colors/font_hover_color = Color(0.83091843, 0.98669046, 0.9756132, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 0.8235294, 1)
+theme_override_font_sizes/font_size = 32
+text = "Yes, let's continue."
+autowrap_mode = 2
+script = ExtResource("2_sk6dm")
+
+[connection signal="pressed" from="Panel/Button" to="Panel/Button" method="_on_pressed"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

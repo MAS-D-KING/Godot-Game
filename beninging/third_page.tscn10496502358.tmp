@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3 uid="uid://b61mnna5a177"]
+
+[ext_resource type="Texture2D" uid="uid://lytb0w3mx46c" path="res://c94dabfd26748d219e78035b901b377b.jpg" id="1_tujfh"]
+[ext_resource type="Script" uid="uid://wop6828bjcoe" path="res://button_yes.gd" id="2_8rc3t"]
+[ext_resource type="Script" uid="uid://513uficc2a3k" path="res://button_2_no.gd" id="3_r6b6v"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yhcf1"]
+texture = ExtResource("1_tujfh")
+
+[node name="Third_Page" type="Node2D"]
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = -3.0
+offset_top = 3.0
+offset_right = 1145.0
+offset_bottom = 645.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_yhcf1")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_left = 197.0
+offset_top = 219.0
+offset_right = 1005.0
+offset_bottom = 335.0
+theme_override_font_sizes/normal_font_size = 32
+text = "Hmm. It's becoming a little darker...and scarier.
+I think we should head back!
+"
+
+[node name="Button yes" type="Button" parent="."]
+offset_left = 288.0
+offset_top = 396.0
+offset_right = 508.0
+offset_bottom = 480.0
+theme_override_colors/font_color = Color(0, 0.5999614, 0.6854134, 1)
+theme_override_colors/font_hover_color = Color(0.21568628, 0.96862745, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.5254902, 1, 0.43137255, 1)
+theme_override_font_sizes/font_size = 20
+text = "Yes, we should."
+script = ExtResource("2_8rc3t")
+
+[node name="Button2 no" type="Button" parent="."]
+offset_left = 668.0
+offset_top = 400.0
+offset_right = 888.0
+offset_bottom = 484.0
+theme_override_colors/font_color = Color(0, 0.5999614, 0.6854134, 1)
+theme_override_colors/font_hover_color = Color(0.21568628, 0.96862745, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.5254902, 1, 0.43137255, 1)
+theme_override_font_sizes/font_size = 20
+text = "No, let's move on!"
+script = ExtResource("3_r6b6v")
+
+[connection signal="pressed" from="Button yes" to="Button yes" method="_on_pressed"]
+[connection signal="pressed" from="Button2 no" to="Button2 no" method="_on_pressed"]

@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3 uid="uid://u6exrlwwr2ji"]
+
+[ext_resource type="Texture2D" uid="uid://dvv0bbaienmk6" path="res://38b9477668d1c5ba2e97d9273a862fc9.jpg" id="1_d7lg3"]
+[ext_resource type="Script" uid="uid://d2orwqm56b0vr" path="res://button_quit.gd" id="2_4asgc"]
+[ext_resource type="Script" uid="uid://ce5srwonjtag6" path="res://button_stay.gd" id="3_4asgc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jr6ho"]
+texture = ExtResource("1_d7lg3")
+
+[node name="Quit page" type="Node2D"]
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 1155.0
+offset_bottom = 642.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_jr6ho")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_left = 272.0
+offset_top = 138.0
+offset_right = 877.0
+offset_bottom = 494.0
+theme_override_colors/default_color = Color(0.7432338, 0.9600137, 0.8992025, 1)
+theme_override_font_sizes/normal_font_size = 70
+text = "Are you Sure you want to go?"
+
+[node name="Button quit" type="Button" parent="."]
+offset_left = 207.0
+offset_top = 399.0
+offset_right = 490.0
+offset_bottom = 508.0
+theme_override_font_sizes/font_size = 64
+text = "Yes"
+script = ExtResource("2_4asgc")
+
+[node name="Button stay" type="Button" parent="Button quit"]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 5.0
+offset_right = 700.0
+offset_bottom = 114.0
+theme_override_font_sizes/font_size = 64
+text = "No"
+script = ExtResource("3_4asgc")
+
+[connection signal="pressed" from="Button quit" to="Button quit" method="_on_pressed"]
+[connection signal="pressed" from="Button quit/Button stay" to="Button quit" method="_on_button_stay_pressed"]
+[connection signal="pressed" from="Button quit/Button stay" to="Button quit/Button stay" method="_on_pressed"]

@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3 uid="uid://d1jxy23ju8hfx"]
+
+[ext_resource type="Texture2D" uid="uid://c8phr27hj3kkl" path="res://15759a22d12c469017d14d11de3caaae.jpg" id="1_tojlh"]
+[ext_resource type="Script" uid="uid://bw1oocwaox6a8" path="res://button1.gd" id="2_7qj88"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_al7ei"]
+texture = ExtResource("1_tojlh")
+
+[node name="Fifth Page" type="Node2D"]
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 1150.0
+offset_bottom = 649.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_al7ei")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_left = 216.0
+offset_top = 128.0
+offset_right = 978.0
+offset_bottom = 348.0
+theme_override_font_sizes/normal_font_size = 64
+text = "....
+I...think...we are lost!!!  :("
+
+[node name="Button" type="Button" parent="."]
+offset_left = 410.0
+offset_top = 354.0
+offset_right = 688.0
+offset_bottom = 501.0
+theme_override_colors/font_color = Color(0.08677121, 0.47452492, 0.401892, 1)
+theme_override_colors/font_focus_color = Color(0.19748998, 0.17183319, 0.6171, 1)
+theme_override_colors/font_pressed_color = Color(0.06608111, 0.6251395, 0.52368945, 1)
+theme_override_colors/font_hover_color = Color(0.15020713, 0.8571571, 0.9312796, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9779336, 0.80600524, 0.806687, 1)
+theme_override_font_sizes/font_size = 32
+text = "Let's look further. "
+script = ExtResource("2_7qj88")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

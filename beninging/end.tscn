@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3 uid="uid://bxqxkokdiv53p"]
+
+[ext_resource type="Texture2D" uid="uid://c5g365ggolmk0" path="res://ab012b0608d08aea6a2e43d0de2d8a65.jpg" id="1_n735c"]
+[ext_resource type="Script" uid="uid://be57uxjy3bxj7" path="res://button_0.gd" id="2_egc6y"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_egc6y"]
+texture = ExtResource("1_n735c")
+
+[node name="End" type="Node2D"]
+rotation = -0.78549916
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 1151.1709
+offset_bottom = 648.5904
+rotation = 0.7849624
+theme_override_styles/panel = SubResource("StyleBoxTexture_egc6y")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_left = 4.2355003
+offset_top = 70.711105
+offset_right = 1102.9514
+offset_bottom = 580.2038
+rotation = 0.78816754
+theme_override_colors/default_color = Color(0.93772066, 0.6778623, 0.5542905, 1)
+theme_override_font_sizes/normal_font_size = 80
+text = "We've sucesfully reached out of there!!
+
+"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="."]
+offset_left = 4.200512
+offset_top = 417.19345
+offset_right = 676.00836
+offset_bottom = 526.9954
+rotation = 0.7922785
+theme_override_colors/default_color = Color(0.030213982, 0.85411096, 0.7880802, 1)
+theme_override_font_sizes/normal_font_size = 64
+text = "Congratulations!!!"
+
+[node name="Button0" type="Button" parent="."]
+offset_left = -243.99387
+offset_top = 416.46124
+offset_right = 649.59717
+offset_bottom = 538.53436
+rotation = 0.7838367
+theme_override_colors/font_color = Color(0.809146, 0.92457235, 0.64158076, 1)
+theme_override_colors/font_focus_color = Color(0.76197386, 0.80144227, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.59607846, 0.64705884, 1, 1)
+theme_override_colors/font_hover_color = Color(0.38671726, 0.5861721, 0.63465, 1)
+theme_override_font_sizes/font_size = 32
+text = "Continue."
+script = ExtResource("2_egc6y")
+
+[connection signal="pressed" from="Button0" to="Button0" method="_on_pressed"]
